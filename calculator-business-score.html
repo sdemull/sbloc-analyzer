@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is Your Business Working for You? | DeMull Financial</title>
+<meta name="description" content="Take the free 2-minute assessment to find out if your business is actually building your personal wealth — or just keeping you busy.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark: #18343f;
+    --dark2: #0f2530;
+    --blue: #38b5fe;
+    --blue-light: #6dcbff;
+    --cream: #f7f4ef;
+    --off-white: #eef3f7;
+    --white: #ffffff;
+    --text: #1e3545;
+    --muted: #6a8494;
+    --success: #2ecc8a;
+    --warning: #f5a623;
+    --danger: #e05252;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--dark);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--blue);
+  }
+
+  .header-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .header-logo span { color: var(--blue); }
+
+  .header-back {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .header-back:hover { color: var(--blue); }
+
+  /* ── HERO ── */
+  .quiz-hero {
+    background: var(--dark);
+    padding: 64px 40px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quiz-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 50% 100%, rgba(56,181,254,0.08) 0%, transparent 70%);
+  }
+
+  .quiz-hero-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+  .quiz-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(56,181,254,0.12);
+    border: 1px solid rgba(56,181,254,0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 24px;
+  }
+
+  .quiz-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+
+  .quiz-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .quiz-hero h1 em {
+    font-style: italic;
+    color: var(--blue);
+  }
+
+  .quiz-hero p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto 32px;
+  }
+
+  .quiz-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .quiz-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .quiz-meta-item svg { color: var(--blue); }
+
+  /* ── MAIN LAYOUT ── */
+  .quiz-wrapper {
+    max-width: 780px;
+    margin: -32px auto 80px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-container {
+    background: var(--white);
+    border-radius: 4px 4px 0 0;
+    padding: 20px 36px;
+    border-bottom: 1px solid rgba(56,181,254,0.12);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 -4px 20px rgba(24,52,63,0.08);
+  }
+
+  .progress-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .progress-bar-track {
+    flex: 1;
+    height: 4px;
+    background: var(--off-white);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 100px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--blue);
+    white-space: nowrap;
+  }
+
+  /* ── QUESTION CARD ── */
+  .question-card {
+    background: var(--white);
+    padding: 48px 44px;
+    box-shadow: 0 8px 40px rgba(24,52,63,0.1);
+    border-radius: 0 0 4px 4px;
+  }
+
+  .question-category {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 14px;
+  }
+
+  .question-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  .question-sub {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  /* ── ANSWER OPTIONS ── */
+  .options-grid {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 22px;
+    border: 1.5px solid #dde5ea;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .option:hover {
+    border-color: var(--blue);
+    background: rgba(56,181,254,0.04);
+  }
+
+  .option.selected {
+    border-color: var(--blue);
+    background: rgba(56,181,254,0.07);
+  }
+
+  .option.selected .option-indicator {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .option.selected .option-indicator::after {
+    opacity: 1;
+  }
+
+  .option-indicator {
+    width: 20px; height: 20px;
+    border: 2px solid #c5d3da;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .option-indicator::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--white);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .option-content { flex: 1; }
+
+  .option-label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 3px;
+  }
+
+  .option-detail {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .option-score {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+    align-self: center;
+    opacity: 0.4;
+  }
+
+  /* ── NAV BUTTONS ── */
+  .question-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid #edf2f5;
+  }
+
+  .btn-back {
+    background: transparent;
+    border: 1.5px solid #dde5ea;
+    color: var(--muted);
+    padding: 11px 24px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'Nunito Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-back:hover { border-color: var(--dark); color: var(--dark); }
+  .btn-back:disabled { opacity: 0.3; cursor: default; }
+
+  .btn-next {
+    background: var(--blue);
+    border: none;
+    color: var(--white);
+    padding: 13px 32px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'Nunito Sans', sans-serif;
+    transition: all 0.2s;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-next.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .btn-next.active:hover {
+    background: var(--blue-light);
+    transform: translateY(-1px);
+  }
+
+  /* ── RESULTS ── */
+  .results-card {
+    background: var(--white);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 8px 40px rgba(24,52,63,0.1);
+    overflow: hidden;
+    display: none;
+  }
+
+  .results-header {
+    background: var(--dark);
+    padding: 48px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .results-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(56,181,254,0.1) 0%, transparent 60%);
+  }
+
+  .score-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(56,181,254,0.08);
+    border: 3px solid rgba(56,181,254,0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    position: relative; z-index: 1;
+  }
+
+  .score-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .score-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-top: 2px;
+  }
+
+  .results-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 12px;
+    position: relative; z-index: 1;
+  }
+
+  .results-subtitle {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+    position: relative; z-index: 1;
+  }
+
+  .results-body { padding: 44px; }
+
+  .results-breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .breakdown-item {
+    padding: 20px;
+    background: var(--off-white);
+    border-left: 3px solid transparent;
+  }
+
+  .breakdown-item.good { border-left-color: var(--success); }
+  .breakdown-item.warning { border-left-color: var(--warning); }
+  .breakdown-item.danger { border-left-color: var(--danger); }
+
+  .breakdown-category {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .breakdown-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .breakdown-detail {
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .results-insight {
+    background: var(--dark);
+    padding: 32px 36px;
+    margin-bottom: 32px;
+    border-left: 4px solid var(--blue);
+  }
+
+  .results-insight p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  .results-cta {
+    text-align: center;
+    padding: 12px 0;
+  }
+
+  .results-cta h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .results-cta p {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    padding: 14px 36px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'Nunito Sans', sans-serif;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--dark);
+    padding: 14px 36px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1.5px solid #c5d3da;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'Nunito Sans', sans-serif;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--dark); }
+
+  .results-disclaimer {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #edf2f5;
+    font-size: 0.72rem;
+    color: #aabbc5;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* ── SCREEN STATES ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-card, .results-card { animation: fadeUp 0.4s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .question-card, .results-body { padding: 28px 24px; }
+    .results-header { padding: 40px 24px; }
+    .results-breakdown { grid-template-columns: 1fr; }
+    .progress-container { padding: 16px 24px; }
+    .quiz-hero { padding: 48px 24px 64px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="index.html" class="header-logo">DeMull <span>Financial</span></a>
+  <a href="index.html" class="header-back">← Back to Site</a>
+</header>
+
+<!-- HERO -->
+<div class="quiz-hero">
+  <div class="quiz-hero-inner">
+    <div class="quiz-badge">Free Assessment · 2 Minutes</div>
+    <h1>Is Your Business <em>Actually</em> Working for You?</h1>
+    <p>Answer 8 quick questions and find out how well your business is building your personal wealth — and where the biggest gaps are.</p>
+    <div class="quiz-meta">
+      <div class="quiz-meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        8 Questions · ~2 Minutes
+      </div>
+      <div class="quiz-meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        No Email Required to See Results
+      </div>
+      <div class="quiz-meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Personalized Score & Insights
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ WRAPPER -->
+<div class="quiz-wrapper">
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-container" id="progressContainer">
+    <span class="progress-label">Your Progress</span>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <span class="progress-count" id="progressCount">1 of 8</span>
+  </div>
+
+  <!-- QUESTION SCREEN -->
+  <div class="question-card screen active" id="questionScreen">
+    <div class="question-category" id="qCategory"></div>
+    <div class="question-text" id="qText"></div>
+    <div class="question-sub" id="qSub"></div>
+    <div class="options-grid" id="optionsGrid"></div>
+    <div class="question-nav">
+      <button class="btn-back" id="btnBack" onclick="prevQuestion()">← Back</button>
+      <button class="btn-next" id="btnNext" onclick="nextQuestion()">Next Question →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="results-card screen" id="resultsScreen">
+    <div class="results-header">
+      <div class="score-circle">
+        <div class="score-number" id="scoreNumber">--</div>
+        <div class="score-label">Your Score</div>
+      </div>
+      <div class="results-title" id="resultsTitle"></div>
+      <div class="results-subtitle" id="resultsSubtitle"></div>
+    </div>
+    <div class="results-body">
+      <div class="results-breakdown" id="resultsBreakdown"></div>
+      <div class="results-insight" id="resultsInsight"></div>
+      <div class="results-cta">
+        <h3>Want to Know Exactly Where You Stand?</h3>
+        <p>Schedule a free 30-minute call with Sage. No pressure, no pitch — just a clear-eyed look at your financial picture and what the next right move is for you.</p>
+        <div class="cta-buttons">
+          <a href="https://oncehub.com/MeetSage" class="btn-primary">Schedule a Free Call →</a>
+          <a href="index.html" class="btn-secondary">Return to Site</a>
+        </div>
+      </div>
+      <div class="results-disclaimer">
+        This assessment is for educational purposes only and does not constitute financial advice. Results are based on self-reported information and are intended to help identify areas for further exploration with a qualified financial advisor. DeMull Financial · Alma, MI · Fee-Only Fiduciary
+      </div>
+    </div>
+  </div>
+
+</div><!-- /quiz-wrapper -->
+
+<script>
+// ─────────────────────────────────────────────
+// QUESTIONS DATA
+// Each question has: category, text, sub (optional hint), and options with label, detail, score (0-10 worst to best)
+// ─────────────────────────────────────────────
+const questions = [
+  {
+    category: "Owner Compensation",
+    text: "How do you pay yourself from your business?",
+    sub: "This includes salary, distributions, or a combination of both.",
+    options: [
+      { label: "I take money out when I need it", detail: "No set salary — I pull from the business as needed", score: 0 },
+      { label: "I pay myself a rough salary", detail: "Consistent but not strategically optimized", score: 3 },
+      { label: "I pay myself a set salary plus distributions", detail: "Structured but not sure if the amounts are right", score: 6 },
+      { label: "My compensation is strategically structured", detail: "Optimized for taxes and wealth building with professional guidance", score: 10 }
+    ]
+  },
+  {
+    category: "Retirement Savings",
+    text: "Do you have a retirement plan set up specifically for your business?",
+    sub: "This includes a Solo 401(k), SEP-IRA, SIMPLE IRA, or defined benefit plan.",
+    options: [
+      { label: "No — I don't have one set up yet", detail: "I haven't gotten around to setting one up", score: 0 },
+      { label: "I have one but rarely contribute to it", detail: "It exists but isn't being fully utilized", score: 3 },
+      { label: "I contribute regularly but not the maximum", detail: "Making contributions but leaving money on the table", score: 6 },
+      { label: "I maximize contributions every year", detail: "Fully utilizing the plan as a wealth-building tool", score: 10 }
+    ]
+  },
+  {
+    category: "Personal Savings",
+    text: "How much do you have saved personally — outside of your business?",
+    sub: "This includes personal investment accounts, retirement accounts, and savings — not equity tied up in your business.",
+    options: [
+      { label: "Most of my wealth is in the business", detail: "Little to no personal savings outside of the business", score: 0 },
+      { label: "I have some savings but it feels behind", detail: "Some personal assets but not where I'd like to be", score: 3 },
+      { label: "I have a solid base outside the business", detail: "Personal savings are growing, roughly on track", score: 7 },
+      { label: "My personal wealth is well diversified", detail: "Strong personal savings and investments separate from the business", score: 10 }
+    ]
+  },
+  {
+    category: "Tax Strategy",
+    text: "How proactive is your current tax strategy?",
+    sub: "Beyond filing your returns — are you actively planning throughout the year?",
+    options: [
+      { label: "I just file my taxes when they're due", detail: "Reactive only — no proactive planning", score: 0 },
+      { label: "My CPA handles it but we don't plan ahead much", detail: "Good relationship but mostly reactive", score: 3 },
+      { label: "We do some tax planning but I know there's more to do", detail: "Some strategy in place but gaps exist", score: 6 },
+      { label: "I have a proactive tax strategy reviewed annually", detail: "Coordinated planning between advisor and CPA throughout the year", score: 10 }
+    ]
+  },
+  {
+    category: "Financial Coordination",
+    text: "Who is coordinating your full financial picture?",
+    sub: "Business finances, personal investments, taxes, insurance, and estate planning — is someone connecting all the dots?",
+    options: [
+      { label: "Nobody — I'm figuring it out myself", detail: "No professional guidance or coordination", score: 0 },
+      { label: "I have a CPA and maybe an advisor but they don't talk", detail: "Separate advisors, no coordination", score: 3 },
+      { label: "I have an advisor but they're not deeply involved in my business", detail: "Some planning but not business-integrated", score: 6 },
+      { label: "I have an advisor who coordinates everything", detail: "Business and personal finances working together with one advisor", score: 10 }
+    ]
+  },
+  {
+    category: "Business Structure",
+    text: "Has your business entity structure been reviewed for tax efficiency?",
+    sub: "S-Corp elections, LLC structures, and owner compensation levels can have a significant impact on your tax bill.",
+    options: [
+      { label: "I'm not sure what structure I have or why", detail: "Set up at formation and never reviewed", score: 0 },
+      { label: "I know my structure but haven't reviewed it recently", detail: "Structure in place but not recently evaluated", score: 3 },
+      { label: "My CPA has reviewed it but not with a full financial plan in mind", detail: "Tax focused but not holistically planned", score: 6 },
+      { label: "My structure is optimized as part of a broader strategy", detail: "Regularly reviewed and integrated into financial planning", score: 10 }
+    ]
+  },
+  {
+    category: "Exit & Succession",
+    text: "Do you have a plan for what happens when you're ready to step away from the business?",
+    sub: "Whether that's a sale, transition to family, or wind-down — do you know what your exit looks like financially?",
+    options: [
+      { label: "I haven't thought about it yet", detail: "No exit planning in place", score: 0 },
+      { label: "I have a rough idea but no real plan", detail: "Vague concept but no financial structure behind it", score: 3 },
+      { label: "I have some planning in place but it needs work", detail: "Early stage — not fully developed", score: 6 },
+      { label: "I have a detailed exit strategy with financial projections", detail: "Clear plan with advisor guidance and financial modeling", score: 10 }
+    ]
+  },
+  {
+    category: "Overall Confidence",
+    text: "When it comes to your personal finances, how confident are you that your business is building your wealth — not just keeping you busy?",
+    sub: "Honest gut check — this is the question that matters most.",
+    options: [
+      { label: "Not confident at all — I worry about this", detail: "The business takes everything and I'm not sure what it's building for me personally", score: 0 },
+      { label: "Somewhat confident but I have real doubts", detail: "Some things are in order but I know there are gaps", score: 3 },
+      { label: "Mostly confident but I know I could do better", detail: "Generally on track but leaving opportunity on the table", score: 7 },
+      { label: "Very confident — I have a clear plan and it's working", detail: "Business and personal wealth are both growing with intention", score: 10 }
+    ]
+  }
+];
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill(null);
+
+// ─────────────────────────────────────────────
+// RENDER QUESTION
+// ─────────────────────────────────────────────
+function renderQuestion() {
+  const q = questions[currentQuestion];
+  const total = questions.length;
+
+  // Progress
+  document.getElementById('progressFill').style.width = `${((currentQuestion) / total) * 100}%`;
+  document.getElementById('progressCount').textContent = `${currentQuestion + 1} of ${total}`;
+
+  // Question content
+  document.getElementById('qCategory').textContent = q.category;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('qSub').textContent = q.sub || '';
+
+  // Options
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (answers[currentQuestion] === i ? ' selected' : '');
+    div.innerHTML = `
+      <div class="option-indicator"></div>
+      <div class="option-content">
+        <div class="option-label">${opt.label}</div>
+        ${opt.detail ? `<div class="option-detail">${opt.detail}</div>` : ''}
+      </div>
+    `;
+    div.addEventListener('click', () => selectOption(i));
+    grid.appendChild(div);
+  });
+
+  // Nav buttons
+  const btnBack = document.getElementById('btnBack');
+  const btnNext = document.getElementById('btnNext');
+
+  btnBack.disabled = currentQuestion === 0;
+  btnNext.textContent = currentQuestion === total - 1 ? 'See My Results →' : 'Next Question →';
+
+  // Enable next only if answered
+  if (answers[currentQuestion] !== null) {
+    btnNext.classList.add('active');
+  } else {
+    btnNext.classList.remove('active');
+  }
+}
+
+// ─────────────────────────────────────────────
+// SELECT OPTION
+// ─────────────────────────────────────────────
+function selectOption(index) {
+  answers[currentQuestion] = index;
+  renderQuestion();
+}
+
+// ─────────────────────────────────────────────
+// NAVIGATION
+// ─────────────────────────────────────────────
+function nextQuestion() {
+  if (answers[currentQuestion] === null) return;
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function prevQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+// ─────────────────────────────────────────────
+// CALCULATE & SHOW RESULTS
+// ─────────────────────────────────────────────
+function showResults() {
+  // Calculate total score (0–100)
+  const maxScore = questions.length * 10;
+  const rawScore = answers.reduce((sum, answerIndex, qIndex) => {
+    return sum + (answerIndex !== null ? questions[qIndex].options[answerIndex].score : 0);
+  }, 0);
+  const percentage = Math.round((rawScore / maxScore) * 100);
+
+  // Score tier
+  let tier, title, subtitle, insightText;
+
+  if (percentage <= 25) {
+    tier = 'danger';
+    title = "Your Business Is Working Hard — But Not for You";
+    subtitle = "Your score suggests significant gaps between your business success and your personal wealth. The good news: you're in the right place, and these are all solvable problems.";
+    insightText = "Most business owners in your position are profitable on paper but behind personally. The issue isn't how hard you work — it's that no one has built a financial strategy around what you've built. That's exactly the gap we close.";
+  } else if (percentage <= 50) {
+    tier = 'warning';
+    title = "You're Making Progress — But Leaving Real Money Behind";
+    subtitle = "You have some things working in your favor, but there are clear areas where your business success isn't fully translating into personal wealth.";
+    insightText = "You've done some of the right things, but there are gaps — likely in tax strategy, retirement contributions, or financial coordination — that are costing you more than you realize. A focused review could make a significant difference.";
+  } else if (percentage <= 75) {
+    tier = 'warning';
+    title = "You're On the Right Track — With Room to Optimize";
+    subtitle = "You're ahead of most business owners when it comes to financial planning. But there's likely still meaningful opportunity to make your business work harder for your personal wealth.";
+    insightText = "You've built good habits and have the right instincts. The opportunity at your stage is optimization — making sure every dollar you earn is working as hard as possible through better tax strategy, contribution maximization, and tighter coordination.";
+  } else {
+    tier = 'good';
+    title = "Your Business Is Working for You — Keep Building";
+    subtitle = "You have strong financial foundations in place. Your business and personal finances appear to be well integrated and intentionally managed.";
+    insightText = "You're in a strong position. The next chapter is about maintaining momentum, protecting what you've built, and making sure your strategy evolves as your business and life change. A second set of eyes is always valuable — even at this level.";
+  }
+
+  // Build per-category breakdown
+  const categories = questions.map((q, i) => {
+    const score = answers[i] !== null ? q.options[answers[i]].score : 0;
+    let status = score >= 7 ? 'good' : score >= 4 ? 'warning' : 'danger';
+    let detail = score >= 7
+      ? 'Looking solid in this area.'
+      : score >= 4
+      ? 'Some progress — room to optimize.'
+      : 'This area needs attention.';
+    return { category: q.category, score, status, detail };
+  });
+
+  // Render results
+  document.getElementById('scoreNumber').textContent = percentage;
+  document.getElementById('resultsTitle').textContent = title;
+  document.getElementById('resultsSubtitle').textContent = subtitle;
+
+  const breakdown = document.getElementById('resultsBreakdown');
+  breakdown.innerHTML = categories.map(c => `
+    <div class="breakdown-item ${c.status}">
+      <div class="breakdown-category">${c.category}</div>
+      <div class="breakdown-label">${c.score >= 7 ? '✓ Strong' : c.score >= 4 ? '⚡ Opportunity' : '⚠ Gap Identified'}</div>
+      <div class="breakdown-detail">${c.detail}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('resultsInsight').innerHTML = `<p>"${insightText}"</p>`;
+
+  // Switch screens
+  document.getElementById('questionScreen').classList.remove('active');
+  document.getElementById('resultsScreen').style.display = 'block';
+  document.getElementById('resultsScreen').classList.add('active');
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('progressCount').textContent = 'Complete';
+
+  // Scroll to top of results
+  document.getElementById('progressContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+renderQuestion();
+</script>
+</body>
+</html>
